@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище TestModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Change">
+    <Key>
+      <PropertyRef Name="IDjopchange" />
+    </Key>
+    <Property Name="IDjopchange" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TimeStart" Type="time" Precision="7" />
+    <Property Name="TimeFinish" Type="time" Precision="7" />
+    <Property Name="TipChange" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Jornalinc">
+    <Key>
+      <PropertyRef Name="IDrecord" />
+    </Key>
+    <Property Name="IDrecord" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDinc" Type="int" />
+    <Property Name="IDregion" Type="int" />
+    <Property Name="IDduty" Type="int" />
+    <Property Name="IDchang" Type="int" />
+    <Property Name="DateInc" Type="date" />
+    <Property Name="StepT" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="ListDuty">
+    <Key>
+      <PropertyRef Name="IDduty" />
+    </Key>
+    <Property Name="IDduty" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FIO" Type="nvarchar" MaxLength="70" />
+    <Property Name="JopTitle" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Region">
+    <Key>
+      <PropertyRef Name="IDregion" />
+    </Key>
+    <Property Name="IDregion" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NameRegion" Type="nvarchar" MaxLength="50" />
+    <Property Name="Levelinc" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="TypeIncident">
+    <Key>
+      <PropertyRef Name="IDinc" />
+    </Key>
+    <Property Name="IDinc" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nameinc" Type="nvarchar" MaxLength="50" />
+    <Property Name="Nakazania" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK_Jornalinc_Change">
+    <End Role="Change" Type="Self.Change" Multiplicity="0..1" />
+    <End Role="Jornalinc" Type="Self.Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Change">
+        <PropertyRef Name="IDjopchange" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDchang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Jornalinc_ListDuty">
+    <End Role="ListDuty" Type="Self.ListDuty" Multiplicity="0..1" />
+    <End Role="Jornalinc" Type="Self.Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ListDuty">
+        <PropertyRef Name="IDduty" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDduty" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Jornalinc_Region">
+    <End Role="Region" Type="Self.Region" Multiplicity="0..1" />
+    <End Role="Jornalinc" Type="Self.Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Region">
+        <PropertyRef Name="IDregion" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDregion" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Jornalinc_TypeIncident">
+    <End Role="TypeIncident" Type="Self.TypeIncident" Multiplicity="0..1" />
+    <End Role="Jornalinc" Type="Self.Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TypeIncident">
+        <PropertyRef Name="IDinc" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDinc" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище TestModelContainer">
+    <EntitySet Name="Change" EntityType="Self.Change" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Jornalinc" EntityType="Self.Jornalinc" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ListDuty" EntityType="Self.ListDuty" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Region" EntityType="Self.Region" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TypeIncident" EntityType="Self.TypeIncident" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Jornalinc_Change" Association="Self.FK_Jornalinc_Change">
+      <End Role="Change" EntitySet="Change" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Jornalinc_ListDuty" Association="Self.FK_Jornalinc_ListDuty">
+      <End Role="ListDuty" EntitySet="ListDuty" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Jornalinc_Region" Association="Self.FK_Jornalinc_Region">
+      <End Role="Region" EntitySet="Region" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Jornalinc_TypeIncident" Association="Self.FK_Jornalinc_TypeIncident">
+      <End Role="TypeIncident" EntitySet="TypeIncident" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

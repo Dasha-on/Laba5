@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="Хранилище TestModelContainer" CdmEntityContainer="TestEntities">
+    <EntitySetMapping Name="Change">
+      <EntityTypeMapping TypeName="TestModel.Change">
+        <MappingFragment StoreEntitySet="Change">
+          <ScalarProperty Name="TipChange" ColumnName="TipChange" />
+          <ScalarProperty Name="TimeFinish" ColumnName="TimeFinish" />
+          <ScalarProperty Name="TimeStart" ColumnName="TimeStart" />
+          <ScalarProperty Name="IDjopchange" ColumnName="IDjopchange" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Jornalinc">
+      <EntityTypeMapping TypeName="TestModel.Jornalinc">
+        <MappingFragment StoreEntitySet="Jornalinc">
+          <ScalarProperty Name="StepT" ColumnName="StepT" />
+          <ScalarProperty Name="DateInc" ColumnName="DateInc" />
+          <ScalarProperty Name="IDchang" ColumnName="IDchang" />
+          <ScalarProperty Name="IDduty" ColumnName="IDduty" />
+          <ScalarProperty Name="IDregion" ColumnName="IDregion" />
+          <ScalarProperty Name="IDinc" ColumnName="IDinc" />
+          <ScalarProperty Name="IDrecord" ColumnName="IDrecord" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ListDuty">
+      <EntityTypeMapping TypeName="TestModel.ListDuty">
+        <MappingFragment StoreEntitySet="ListDuty">
+          <ScalarProperty Name="JopTitle" ColumnName="JopTitle" />
+          <ScalarProperty Name="FIO" ColumnName="FIO" />
+          <ScalarProperty Name="IDduty" ColumnName="IDduty" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Region">
+      <EntityTypeMapping TypeName="TestModel.Region">
+        <MappingFragment StoreEntitySet="Region">
+          <ScalarProperty Name="Levelinc" ColumnName="Levelinc" />
+          <ScalarProperty Name="NameRegion" ColumnName="NameRegion" />
+          <ScalarProperty Name="IDregion" ColumnName="IDregion" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TypeIncident">
+      <EntityTypeMapping TypeName="TestModel.TypeIncident">
+        <MappingFragment StoreEntitySet="TypeIncident">
+          <ScalarProperty Name="Nakazania" ColumnName="Nakazania" />
+          <ScalarProperty Name="Nameinc" ColumnName="Nameinc" />
+          <ScalarProperty Name="IDinc" ColumnName="IDinc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

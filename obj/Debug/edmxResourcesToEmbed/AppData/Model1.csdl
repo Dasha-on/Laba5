@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="TestModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="TestEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Change" EntityType="TestModel.Change" />
+    <EntitySet Name="Jornalinc" EntityType="TestModel.Jornalinc" />
+    <EntitySet Name="ListDuty" EntityType="TestModel.ListDuty" />
+    <EntitySet Name="Region" EntityType="TestModel.Region" />
+    <EntitySet Name="TypeIncident" EntityType="TestModel.TypeIncident" />
+    <AssociationSet Name="FK_Jornalinc_Change" Association="TestModel.FK_Jornalinc_Change">
+      <End Role="Change" EntitySet="Change" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Jornalinc_ListDuty" Association="TestModel.FK_Jornalinc_ListDuty">
+      <End Role="ListDuty" EntitySet="ListDuty" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Jornalinc_Region" Association="TestModel.FK_Jornalinc_Region">
+      <End Role="Region" EntitySet="Region" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Jornalinc_TypeIncident" Association="TestModel.FK_Jornalinc_TypeIncident">
+      <End Role="TypeIncident" EntitySet="TypeIncident" />
+      <End Role="Jornalinc" EntitySet="Jornalinc" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Change">
+    <Key>
+      <PropertyRef Name="IDjopchange" />
+    </Key>
+    <Property Name="IDjopchange" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TimeStart" Type="Time" Precision="7" />
+    <Property Name="TimeFinish" Type="Time" Precision="7" />
+    <Property Name="TipChange" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jornalinc" Relationship="TestModel.FK_Jornalinc_Change" FromRole="Change" ToRole="Jornalinc" />
+  </EntityType>
+  <EntityType Name="Jornalinc">
+    <Key>
+      <PropertyRef Name="IDrecord" />
+    </Key>
+    <Property Name="IDrecord" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="IDinc" Type="Int32" />
+    <Property Name="IDregion" Type="Int32" />
+    <Property Name="IDduty" Type="Int32" />
+    <Property Name="IDchang" Type="Int32" />
+    <Property Name="DateInc" Type="DateTime" Precision="0" />
+    <Property Name="StepT" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Change" Relationship="TestModel.FK_Jornalinc_Change" FromRole="Jornalinc" ToRole="Change" />
+    <NavigationProperty Name="ListDuty" Relationship="TestModel.FK_Jornalinc_ListDuty" FromRole="Jornalinc" ToRole="ListDuty" />
+    <NavigationProperty Name="Region" Relationship="TestModel.FK_Jornalinc_Region" FromRole="Jornalinc" ToRole="Region" />
+    <NavigationProperty Name="TypeIncident" Relationship="TestModel.FK_Jornalinc_TypeIncident" FromRole="Jornalinc" ToRole="TypeIncident" />
+  </EntityType>
+  <EntityType Name="ListDuty">
+    <Key>
+      <PropertyRef Name="IDduty" />
+    </Key>
+    <Property Name="IDduty" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FIO" Type="String" MaxLength="70" FixedLength="false" Unicode="true" />
+    <Property Name="JopTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jornalinc" Relationship="TestModel.FK_Jornalinc_ListDuty" FromRole="ListDuty" ToRole="Jornalinc" />
+  </EntityType>
+  <EntityType Name="Region">
+    <Key>
+      <PropertyRef Name="IDregion" />
+    </Key>
+    <Property Name="IDregion" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NameRegion" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Levelinc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jornalinc" Relationship="TestModel.FK_Jornalinc_Region" FromRole="Region" ToRole="Jornalinc" />
+  </EntityType>
+  <EntityType Name="TypeIncident">
+    <Key>
+      <PropertyRef Name="IDinc" />
+    </Key>
+    <Property Name="IDinc" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Nameinc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Nakazania" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Jornalinc" Relationship="TestModel.FK_Jornalinc_TypeIncident" FromRole="TypeIncident" ToRole="Jornalinc" />
+  </EntityType>
+  <Association Name="FK_Jornalinc_Change">
+    <End Type="TestModel.Change" Role="Change" Multiplicity="0..1" />
+    <End Type="TestModel.Jornalinc" Role="Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Change">
+        <PropertyRef Name="IDjopchange" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDchang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Jornalinc_ListDuty">
+    <End Type="TestModel.ListDuty" Role="ListDuty" Multiplicity="0..1" />
+    <End Type="TestModel.Jornalinc" Role="Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ListDuty">
+        <PropertyRef Name="IDduty" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDduty" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Jornalinc_Region">
+    <End Type="TestModel.Region" Role="Region" Multiplicity="0..1" />
+    <End Type="TestModel.Jornalinc" Role="Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Region">
+        <PropertyRef Name="IDregion" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDregion" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Jornalinc_TypeIncident">
+    <End Type="TestModel.TypeIncident" Role="TypeIncident" Multiplicity="0..1" />
+    <End Type="TestModel.Jornalinc" Role="Jornalinc" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TypeIncident">
+        <PropertyRef Name="IDinc" />
+      </Principal>
+      <Dependent Role="Jornalinc">
+        <PropertyRef Name="IDinc" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

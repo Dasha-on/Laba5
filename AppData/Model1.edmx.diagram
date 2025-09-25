@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="678737743c93407cab10b9b4d5c48c0a" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="TestModel.Change" Width="1.5" PointX="0.75" PointY="1.5" />
+        <EntityTypeShape EntityType="TestModel.Jornalinc" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="TestModel.ListDuty" Width="1.5" PointX="0.75" PointY="10.125" />
+        <EntityTypeShape EntityType="TestModel.Region" Width="1.5" PointX="0.75" PointY="5.125" />
+        <EntityTypeShape EntityType="TestModel.TypeIncident" Width="1.5" PointX="0.75" PointY="7.625" />
+        <AssociationConnector Association="TestModel.FK_Jornalinc_Change" />
+        <AssociationConnector Association="TestModel.FK_Jornalinc_ListDuty" />
+        <AssociationConnector Association="TestModel.FK_Jornalinc_Region" />
+        <AssociationConnector Association="TestModel.FK_Jornalinc_TypeIncident" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
